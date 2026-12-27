@@ -83,7 +83,10 @@ object ExternalLinks {
      * ROMs), so the caller can surface a snackbar rather than silently
      * doing nothing.
      */
-    fun openAppNotificationSettings(context: Context, channelId: String? = null): Boolean =
+    fun openAppNotificationSettings(
+        context: Context,
+        channelId: String? = null,
+    ): Boolean =
         try {
             val intent =
                 if (channelId != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

@@ -411,7 +411,10 @@ interface MessageDao {
           AND NOT EXISTS (SELECT 1 FROM saved_messages WHERE messageId = messages.id)
         """,
     )
-    suspend fun autoCleanupIds(category: Category?, cutoffMs: Long): List<Long>
+    suspend fun autoCleanupIds(
+        category: Category?,
+        cutoffMs: Long,
+    ): List<Long>
 
     @Query("SELECT * FROM messages WHERE id = :id")
     suspend fun getById(id: Long): MessageEntity?

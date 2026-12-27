@@ -36,16 +36,17 @@ internal fun Modifier.swipeInboxCategories(
     val flingVelocity = with(density) { 550.dp.toPx() }
     var offset by remember(index) { mutableFloatStateOf(0f) }
     var settling by remember { mutableStateOf(false) }
-    val drag = rememberDraggableState { delta ->
-        val proposed = offset + delta
-        val next = index + categorySwipeStep(proposed, rtl)
-        offset =
-            if (next in categories.indices) {
-                proposed.coerceIn(-distance * 2, distance * 2)
-            } else {
-                (offset + delta * 0.2f).coerceIn(-distance / 3, distance / 3)
-            }
-    }
+    val drag =
+        rememberDraggableState { delta ->
+            val proposed = offset + delta
+            val next = index + categorySwipeStep(proposed, rtl)
+            offset =
+                if (next in categories.indices) {
+                    proposed.coerceIn(-distance * 2, distance * 2)
+                } else {
+                    (offset + delta * 0.2f).coerceIn(-distance / 3, distance / 3)
+                }
+        }
     return clipToBounds()
         .draggable(
             state = drag,
@@ -76,5 +77,7 @@ internal fun Modifier.swipeInboxCategories(
         ).graphicsLayer { translationX = offset }
 }
 
-internal fun categorySwipeStep(offset: Float, rtl: Boolean): Int =
-    if ((offset < 0) != rtl) 1 else -1
+internal fun categorySwipeStep(
+    offset: Float,
+    rtl: Boolean,
+): Int = if ((offset < 0) != rtl) 1 else -1

@@ -73,16 +73,20 @@ class DailyBriefingTest {
         assertThat(reminders.renewals.map { it.id }).containsExactly(2L)
     }
 
-    private fun transaction(timestamp: Long, amount: Double) =
-        TransactionEntity(
-            amount = amount,
-            type = TransactionType.DEBIT,
-            accountNumber = "1234",
-            bankName = "Example Bank",
-            timestamp = timestamp,
-            rawSmsId = 1L,
-        )
+    private fun transaction(
+        timestamp: Long,
+        amount: Double,
+    ) = TransactionEntity(
+        amount = amount,
+        type = TransactionType.DEBIT,
+        accountNumber = "1234",
+        bankName = "Example Bank",
+        timestamp = timestamp,
+        rawSmsId = 1L,
+    )
 
-    private fun reminder(id: Long, type: ReminderType) =
-        ReminderEntity(id = id, type = type, rawSmsId = id, createdAt = window.endMs)
+    private fun reminder(
+        id: Long,
+        type: ReminderType,
+    ) = ReminderEntity(id = id, type = type, rawSmsId = id, createdAt = window.endMs)
 }

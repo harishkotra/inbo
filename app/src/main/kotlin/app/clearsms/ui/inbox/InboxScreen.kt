@@ -590,7 +590,9 @@ fun InboxScreen(
                                         viewModel.markRead(item.message.id, read = !item.message.isRead)
                                     }
 
-                                    SwipeAction.MARK_READ -> viewModel.markThreadRead(item.message.threadId)
+                                    SwipeAction.MARK_READ -> {
+                                        viewModel.markThreadRead(item.message.threadId)
+                                    }
 
                                     SwipeAction.SORT_SENDER -> {
                                         senderRuleTarget = item.message.sender to item.message.body
@@ -1097,11 +1099,12 @@ private fun InboxRow(
     val unreadLabel = stringResource(R.string.filter_unread)
     ListItem(
         modifier =
-            Modifier.combinedClickable(
-                onClick = onClick,
-                onLongClick = onLongClick,
-                onLongClickLabel = stringResource(R.string.inbox_row_actions),
-            ).then(if (unread) Modifier.semantics { stateDescription = unreadLabel } else Modifier),
+            Modifier
+                .combinedClickable(
+                    onClick = onClick,
+                    onLongClick = onLongClick,
+                    onLongClickLabel = stringResource(R.string.inbox_row_actions),
+                ).then(if (unread) Modifier.semantics { stateDescription = unreadLabel } else Modifier),
         colors =
             ListItemDefaults.colors(
                 containerColor =

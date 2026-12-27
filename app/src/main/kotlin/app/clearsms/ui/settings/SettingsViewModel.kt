@@ -593,11 +593,15 @@ class SettingsViewModel
 
         fun resetSelectionActionOrder() = setSelectionActionOrder(ConversationSelectionBarLayout.defaultOrder)
 
-        fun setOrganizerToggle(toggle: OrganizerToggle, enabled: Boolean) =
-            launchIo { settings.setOrganizerToggle(toggle, enabled) }
+        fun setOrganizerToggle(
+            toggle: OrganizerToggle,
+            enabled: Boolean,
+        ) = launchIo { settings.setOrganizerToggle(toggle, enabled) }
 
-        fun setMessageCleanup(kind: MessageCleanup, policy: OtpAutoDeletePolicy) =
-            launchIo { settings.setMessageCleanup(kind, policy) }
+        fun setMessageCleanup(
+            kind: MessageCleanup,
+            policy: OtpAutoDeletePolicy,
+        ) = launchIo { settings.setMessageCleanup(kind, policy) }
 
         fun setSwipeActionStart(value: SwipeAction) = launchIo { settings.setSwipeActionStart(value) }
 

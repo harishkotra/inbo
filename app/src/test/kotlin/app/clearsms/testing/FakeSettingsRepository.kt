@@ -30,12 +30,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
 open class FakeSettingsRepository : SettingsRepository {
     override val organizerPreferences = MutableStateFlow(OrganizerPreferences())
 
-    override suspend fun setOrganizerToggle(toggle: OrganizerToggle, enabled: Boolean) {
+    override suspend fun setOrganizerToggle(
+        toggle: OrganizerToggle,
+        enabled: Boolean,
+    ) {
         val current = organizerPreferences.value
         organizerPreferences.value = current.copy(toggles = current.toggles + (toggle to enabled))
     }
 
-    override suspend fun setMessageCleanup(kind: MessageCleanup, policy: OtpAutoDeletePolicy) {
+    override suspend fun setMessageCleanup(
+        kind: MessageCleanup,
+        policy: OtpAutoDeletePolicy,
+    ) {
         val current = organizerPreferences.value
         organizerPreferences.value = current.copy(cleanupPolicies = current.cleanupPolicies + (kind to policy))
     }

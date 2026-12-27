@@ -1257,8 +1257,12 @@ private fun settingsRowEntries(
         ToggleRow(title = title, subtitle = summary, checked = checked, onToggle = onToggle, leadingIcon = leadingIcon)
     }
 
-    fun organizerToggle(section: SettingsSection, title: String, summary: String, option: OrganizerToggle): SettingsRowEntry =
-        toggle(section, title, summary, state.organizer.enabled(option)) { viewModel.setOrganizerToggle(option, it) }
+    fun organizerToggle(
+        section: SettingsSection,
+        title: String,
+        summary: String,
+        option: OrganizerToggle,
+    ): SettingsRowEntry = toggle(section, title, summary, state.organizer.enabled(option)) { viewModel.setOrganizerToggle(option, it) }
 
     val swipeCategories = state.organizer.enabled(OrganizerToggle.SWIPE_CATEGORIES)
 
@@ -1549,16 +1553,25 @@ private fun settingsRowEntries(
                 }
 
                 SettingsItem.MESSAGE_NOTIFICATIONS, SettingsItem.OTP_NOTIFICATIONS,
-                SettingsItem.REMINDER_NOTIFICATIONS, SettingsItem.TRAIN_NOTIFICATIONS -> {
+                SettingsItem.REMINDER_NOTIFICATIONS, SettingsItem.TRAIN_NOTIFICATIONS,
+                -> {
                     val (option, summary) =
                         when (item) {
-                            SettingsItem.MESSAGE_NOTIFICATIONS ->
+                            SettingsItem.MESSAGE_NOTIFICATIONS -> {
                                 OrganizerToggle.MESSAGE_NOTIFICATIONS to R.string.settings_message_notifications_summary
-                            SettingsItem.OTP_NOTIFICATIONS ->
+                            }
+
+                            SettingsItem.OTP_NOTIFICATIONS -> {
                                 OrganizerToggle.OTP_NOTIFICATIONS to R.string.settings_otp_notifications_summary
-                            SettingsItem.REMINDER_NOTIFICATIONS ->
+                            }
+
+                            SettingsItem.REMINDER_NOTIFICATIONS -> {
                                 OrganizerToggle.REMINDER_NOTIFICATIONS to R.string.settings_reminder_notifications_summary
-                            else -> OrganizerToggle.TRAIN_NOTIFICATIONS to R.string.settings_train_notifications_summary
+                            }
+
+                            else -> {
+                                OrganizerToggle.TRAIN_NOTIFICATIONS to R.string.settings_train_notifications_summary
+                            }
                         }
                     organizerToggle(section, title, stringResource(summary), option)
                 }

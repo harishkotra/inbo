@@ -138,7 +138,12 @@ class ReadStateProviderSyncTest {
             repo.markAllInboxRead()
             repo.markAllInboxRead()
 
-            val readIds = db.messageDao().getAll().filter { it.isRead }.map { it.id }
+            val readIds =
+                db
+                    .messageDao()
+                    .getAll()
+                    .filter { it.isRead }
+                    .map { it.id }
             assertThat(readIds).containsExactly(1L, 2L, 3L)
             assertThat(provider.calls).containsExactly(listOf(101L, 103L) to true)
         }

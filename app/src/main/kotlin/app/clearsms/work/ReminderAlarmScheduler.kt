@@ -61,7 +61,8 @@ class ReminderAlarmScheduler
         suspend fun rescheduleAll() =
             alarmLock.withLock {
                 if (!alertsEnabled()) return@withLock
-                reminderDao.getAll()
+                reminderDao
+                    .getAll()
                     .groupBy { ReminderDeduplication.identityOf(it) }
                     .values
                     .forEach { schedule(it) }

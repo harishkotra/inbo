@@ -26,9 +26,15 @@ import kotlinx.coroutines.flow.Flow
 interface SettingsRepository {
     val organizerPreferences: Flow<OrganizerPreferences>
 
-    suspend fun setOrganizerToggle(toggle: OrganizerToggle, enabled: Boolean)
+    suspend fun setOrganizerToggle(
+        toggle: OrganizerToggle,
+        enabled: Boolean,
+    )
 
-    suspend fun setMessageCleanup(kind: MessageCleanup, policy: OtpAutoDeletePolicy)
+    suspend fun setMessageCleanup(
+        kind: MessageCleanup,
+        policy: OtpAutoDeletePolicy,
+    )
 
     val theme: Flow<ThemeMode>
 

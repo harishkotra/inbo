@@ -2,7 +2,9 @@ package app.clearsms.data.prefs
 
 import app.clearsms.domain.model.OtpAutoDeletePolicy
 
-enum class OrganizerToggle(val default: Boolean) {
+enum class OrganizerToggle(
+    val default: Boolean,
+) {
     SWIPE_CATEGORIES(false),
     MESSAGE_NOTIFICATIONS(true),
     PROMOTION_NOTIFICATIONS(false),

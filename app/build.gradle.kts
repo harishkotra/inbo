@@ -32,8 +32,8 @@ android {
         applicationId = "app.inbo.sms"
         minSdk = 23
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.1.1"
+        versionCode = 3
+        versionName = "0.1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -231,7 +231,12 @@ abstract class CheckApkNoHttpClientTask : DefaultTask() {
 
     @TaskAction
     fun check() {
-        val apks = apkDir.get().asFile.listFiles { f -> f.extension == "apk" }.orEmpty()
+        val apks =
+            apkDir
+                .get()
+                .asFile
+                .listFiles { f -> f.extension == "apk" }
+                .orEmpty()
         check(apks.isNotEmpty()) { "No APK found in ${apkDir.get()} - nothing to verify" }
         val offenders = mutableListOf<String>()
         var dexSeen = 0

@@ -45,18 +45,25 @@ class SettingsRepositoryImpl(
     }
 
     override val organizerPreferences: Flow<OrganizerPreferences> =
-        dataStore.data.map { prefs ->
-            OrganizerPreferences(
-                toggles = organizerToggleKeys.mapValues { (toggle, key) -> prefs[key] ?: toggle.default },
-                cleanupPolicies = messageCleanupKeys.mapValues { (_, key) -> prefs[key].toEnum(OtpAutoDeletePolicy.NEVER) },
-            )
-        }.distinctUntilChanged()
+        dataStore.data
+            .map { prefs ->
+                OrganizerPreferences(
+                    toggles = organizerToggleKeys.mapValues { (toggle, key) -> prefs[key] ?: toggle.default },
+                    cleanupPolicies = messageCleanupKeys.mapValues { (_, key) -> prefs[key].toEnum(OtpAutoDeletePolicy.NEVER) },
+                )
+            }.distinctUntilChanged()
 
-    override suspend fun setOrganizerToggle(toggle: OrganizerToggle, enabled: Boolean) {
+    override suspend fun setOrganizerToggle(
+        toggle: OrganizerToggle,
+        enabled: Boolean,
+    ) {
         dataStore.edit { it[organizerToggleKeys.getValue(toggle)] = enabled }
     }
 
-    override suspend fun setMessageCleanup(kind: MessageCleanup, policy: OtpAutoDeletePolicy) {
+    override suspend fun setMessageCleanup(
+        kind: MessageCleanup,
+        policy: OtpAutoDeletePolicy,
+    ) {
         dataStore.edit { it[messageCleanupKeys.getValue(kind)] = policy.name }
     }
 

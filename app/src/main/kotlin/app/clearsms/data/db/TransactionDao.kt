@@ -16,7 +16,10 @@ interface TransactionDao {
     fun observeAll(): Flow<List<TransactionEntity>>
 
     @Query("SELECT * FROM transactions WHERE timestamp >= :from AND timestamp < :until")
-    fun observeBetween(from: Long, until: Long): Flow<List<TransactionEntity>>
+    fun observeBetween(
+        from: Long,
+        until: Long,
+    ): Flow<List<TransactionEntity>>
 
     /** Newest transactions bounded by [limit] - backs the growing "load more" page. */
     @Query("SELECT * FROM transactions ORDER BY timestamp DESC LIMIT :limit")

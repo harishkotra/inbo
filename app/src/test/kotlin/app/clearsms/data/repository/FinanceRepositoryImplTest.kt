@@ -221,8 +221,10 @@ private class FakeTransactionDao(
 ) : TransactionDao {
     override fun observeAll(): Flow<List<TransactionEntity>> = flowOf(transactions)
 
-    override fun observeBetween(from: Long, until: Long): Flow<List<TransactionEntity>> =
-        flowOf(transactions.filter { it.timestamp >= from && it.timestamp < until })
+    override fun observeBetween(
+        from: Long,
+        until: Long,
+    ): Flow<List<TransactionEntity>> = flowOf(transactions.filter { it.timestamp >= from && it.timestamp < until })
 
     override fun observeLatest(limit: Int): Flow<List<TransactionEntity>> = flowOf(transactions.take(limit))
 

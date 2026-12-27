@@ -8,8 +8,8 @@ import android.content.Intent
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import app.clearsms.R
-import app.clearsms.data.prefs.OrganizerToggle
 import app.clearsms.data.db.MessageEntity
+import app.clearsms.data.prefs.OrganizerToggle
 import app.clearsms.domain.model.StartDestination
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -49,9 +49,13 @@ class CatchUpNotifier
             freshCount: Int,
         ) {
             when {
-                freshCount == 0 -> Unit
+                freshCount == 0 -> {
+                    Unit
+                }
 
-                freshCount <= MAX_INDIVIDUAL -> freshMessages.forEach { router.route(it) }
+                freshCount <= MAX_INDIVIDUAL -> {
+                    freshMessages.forEach { router.route(it) }
+                }
 
                 // The summary is literally "N new messages" - an Inbox
                 // surface - so it follows the Inbox flag. Individual routes

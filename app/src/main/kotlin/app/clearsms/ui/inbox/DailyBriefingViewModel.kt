@@ -37,7 +37,12 @@ internal data class BriefingWindow(
     val zone: ZoneId,
 ) {
     val days = (7L downTo 1L).map(today::minusDays)
-    val startMs = days.first().atStartOfDay(zone).toInstant().toEpochMilli()
+    val startMs =
+        days
+            .first()
+            .atStartOfDay(zone)
+            .toInstant()
+            .toEpochMilli()
     val endMs = today.atStartOfDay(zone).toInstant().toEpochMilli()
 
     fun dateOf(timestamp: Long): LocalDate = Instant.ofEpochMilli(timestamp).atZone(zone).toLocalDate()
@@ -66,20 +71,22 @@ internal fun briefingSpending(
     accounts: List<AccountEntity>,
 ): BriefingSpending? {
     val cards = MonthSummary.cardIdentity(accounts)
-    val counted = transactions.filter {
-        it.timestamp >= window.startMs &&
-            it.timestamp < window.endMs &&
-            it.amount.isFinite() &&
-            it.amount > 0 &&
-            !MonthSummary.isExcluded(it, cards)
-    }
+    val counted =
+        transactions.filter {
+            it.timestamp >= window.startMs &&
+                it.timestamp < window.endMs &&
+                it.amount.isFinite() &&
+                it.amount > 0 &&
+                !MonthSummary.isExcluded(it, cards)
+        }
     if (counted.isEmpty()) return null
     val currency = MonthSummary.dominantCurrency(counted)
     val inCurrency = counted.filter { it.currency == currency }
     val byDay = inCurrency.groupBy { window.dateOf(it.timestamp) }
-    val debits = window.days.map { date ->
-        byDay[date].orEmpty().filter { it.type == TransactionType.DEBIT }.sumOf { it.amount }
-    }
+    val debits =
+        window.days.map { date ->
+            byDay[date].orEmpty().filter { it.type == TransactionType.DEBIT }.sumOf { it.amount }
+        }
     val credits = byDay[window.days.last()].orEmpty().filter { it.type == TransactionType.CREDIT }.sumOf { it.amount }
     return BriefingSpending(debits, credits, currency, counted.size - inCurrency.size)
 }

@@ -123,7 +123,6 @@ import app.clearsms.mms.SendFailureReason
 import app.clearsms.notification.OtpClipboard
 import app.clearsms.sms.SimInfo
 import app.clearsms.ui.common.DeleteConfirmationText
-import app.clearsms.ui.components.DeleteConfirmationDialog
 import app.clearsms.ui.common.HighlightTiming
 import app.clearsms.ui.common.RelativeTime
 import app.clearsms.ui.common.UndoUiEvent
@@ -134,6 +133,7 @@ import app.clearsms.ui.components.AmountKind
 import app.clearsms.ui.components.AmountText
 import app.clearsms.ui.components.AttachmentPickerSheet
 import app.clearsms.ui.components.BodyLink
+import app.clearsms.ui.components.DeleteConfirmationDialog
 import app.clearsms.ui.components.DialableNumber
 import app.clearsms.ui.components.LinkifiedBodyText
 import app.clearsms.ui.components.LocalMessageTextScale

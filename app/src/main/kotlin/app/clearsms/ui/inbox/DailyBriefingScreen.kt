@@ -117,7 +117,12 @@ fun DailyBriefingScreen(
                 CircularProgressIndicator(Modifier.align(Alignment.Center).size(28.dp))
             } else {
                 Column(
-                    modifier = Modifier.widthIn(max = 640.dp).fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+                    modifier =
+                        Modifier
+                            .widthIn(max = 640.dp)
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(24.dp),
                 ) {
                     BriefingHeader(summary)
@@ -204,7 +209,12 @@ private fun SpendingCard(summary: DailyBriefing) {
 }
 
 @Composable
-private fun SpendingChart(window: BriefingWindow, spending: BriefingSpending, mint: Color, apricot: Color) {
+private fun SpendingChart(
+    window: BriefingWindow,
+    spending: BriefingSpending,
+    mint: Color,
+    apricot: Color,
+) {
     val locale = rememberDisplayLocale()
     val max = spending.dailyDebits.maxOrNull()?.takeIf { it > 0.0 } ?: 1.0
     Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -256,7 +266,12 @@ private fun MoneyInOut(spending: BriefingSpending) {
 }
 
 @Composable
-private fun MoneyStat(label: String, amount: Double, currency: String, modifier: Modifier) {
+private fun MoneyStat(
+    label: String,
+    amount: Double,
+    currency: String,
+    modifier: Modifier,
+) {
     Surface(modifier = modifier, color = MaterialTheme.colorScheme.surfaceContainerLow, shape = RoundedCornerShape(16.dp)) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             BriefingText(label)
@@ -287,7 +302,11 @@ private fun ReminderSection(
 }
 
 @Composable
-private fun BriefingReminderRow(reminder: ReminderEntity, window: BriefingWindow, onOpen: () -> Unit) {
+private fun BriefingReminderRow(
+    reminder: ReminderEntity,
+    window: BriefingWindow,
+    onOpen: () -> Unit,
+) {
     val locale = rememberDisplayLocale()
     val due = reminder.dueDate?.let(window::dateOf)
     val today = due == window.today
@@ -319,12 +338,24 @@ private fun BriefingReminderRow(reminder: ReminderEntity, window: BriefingWindow
         )
     val subtitle =
         when {
-            due == null -> stringResource(R.string.briefing_no_date)
-            type == ReminderType.DELIVERY || type == ReminderType.TRAVEL ->
+            due == null -> {
+                stringResource(R.string.briefing_no_date)
+            }
+
+            type == ReminderType.DELIVERY || type == ReminderType.TRAVEL -> {
                 DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale).format(due)
-            today -> stringResource(R.string.briefing_due_today)
+            }
+
+            today -> {
+                stringResource(R.string.briefing_due_today)
+            }
+
             else -> {
-                val days = ChronoUnit.DAYS.between(window.today, due).toInt().coerceAtLeast(1)
+                val days =
+                    ChronoUnit.DAYS
+                        .between(window.today, due)
+                        .toInt()
+                        .coerceAtLeast(1)
                 pluralStringResource(R.plurals.briefing_due_days, days, days)
             }
         }
@@ -361,7 +392,10 @@ private fun BriefingSectionTitle(text: String) {
 }
 
 @Composable
-private fun BriefingText(text: String, color: Color = MaterialTheme.colorScheme.onSurfaceVariant) {
+private fun BriefingText(
+    text: String,
+    color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+) {
     Text(text, style = MaterialTheme.typography.bodyMedium, color = color)
 }
 
