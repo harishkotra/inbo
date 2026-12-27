@@ -436,6 +436,8 @@ class SettingsBackupManagerTest {
     fun `wrong-typed values are skipped and counted, never applied`() =
         runBlocking {
             val dataStore = newDataStore("wrong-type")
+            val repo = SettingsRepositoryImpl(dataStore)
+            assertThat(repo.otpAutoCopy.first()).isFalse()
             val file =
                 """
                 {"type":"clearsms-settings","formatVersion":1,
@@ -444,9 +446,8 @@ class SettingsBackupManagerTest {
                 """.trimIndent()
             val result = manager(dataStore).importFrom(ByteArrayInputStream(file.toByteArray()))
 
-            val repo = SettingsRepositoryImpl(dataStore)
             assertThat(repo.theme.first()).isEqualTo(ThemeMode.SYSTEM)
-            assertThat(repo.otpAutoCopy.first()).isTrue()
+            assertThat(repo.otpAutoCopy.first()).isFalse()
             assertThat(repo.signature.first()).isEqualTo("ok")
             assertThat(result.applied).isEqualTo(1)
             assertThat(result.skipped).isEqualTo(3)

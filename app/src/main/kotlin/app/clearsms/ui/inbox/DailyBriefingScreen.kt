@@ -1,6 +1,5 @@
 package app.clearsms.ui.inbox
 
-import android.text.format.DateFormat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,7 +42,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -61,7 +59,9 @@ import app.clearsms.data.db.ReminderEntity
 import app.clearsms.domain.model.CurrencyCatalog
 import app.clearsms.domain.model.MoneyFormat
 import app.clearsms.domain.model.ReminderType
+import app.clearsms.ui.common.ClockFormat
 import app.clearsms.ui.common.rememberDisplayLocale
+import app.clearsms.ui.common.rememberIs24Hour
 import app.clearsms.ui.components.PipIllustration
 import app.clearsms.ui.components.SwipeDismissSnackbarHost
 import app.clearsms.ui.components.TooltipIconButton
@@ -70,7 +70,6 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
-import java.util.Date
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -142,9 +141,10 @@ fun DailyBriefingScreen(
 private fun BriefingHeader(summary: DailyBriefing) {
     val locale = rememberDisplayLocale()
     val date = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale).format(summary.window.today)
-    val updated = DateFormat.getTimeFormat(LocalContext.current).format(Date(summary.updatedAt.toEpochMilli()))
+    val updatedAt = summary.updatedAt.atZone(summary.window.zone)
+    val updated = ClockFormat.clock(updatedAt, rememberIs24Hour(), locale)
     val greeting =
-        when (summary.updatedAt.atZone(summary.window.zone).hour) {
+        when (updatedAt.hour) {
             in 5..11 -> R.string.briefing_morning
             in 12..16 -> R.string.briefing_afternoon
             else -> R.string.briefing_evening

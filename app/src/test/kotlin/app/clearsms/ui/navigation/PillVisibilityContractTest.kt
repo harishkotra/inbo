@@ -52,7 +52,8 @@ class PillVisibilityContractTest {
     @Test
     fun `every row renders the visible pills by identity and disappears when all are hidden`() {
         val inbox = source("ui/inbox/InboxScreen.kt")
-        assertThat(inbox).contains("if (state.pills.showsRow) {")
+        assertThat(inbox).contains("val showFilterRail = state.loaded && state.pills.showsRow")
+        assertThat(inbox).containsMatch("""if \(showFilterRail\) \{\s*Surface\(""")
         assertThat(inbox).contains("items(pills.visible, key = { it.name })")
 
         val finance = source("ui/finance/FinanceScreen.kt")

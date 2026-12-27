@@ -859,7 +859,7 @@
     <string name="selection_delete_threads_to_bin_message">%1$d conversation(s) will move to the recycle bin. You can restore them for 30 days; until then they are also gone from the phone\'s SMS store.</string>
     <string name="conversation_clear_all">Clear all messages</string>
     <string name="conversation_clear_title">Clear this conversation?</string>
-    <string name="conversation_clear_to_bin">All messages in this conversation will move to the recycle bin. You can restore them for 30 days.</string>
+    <string name="conversation_clear_to_bin">All messages in this conversation will move to the recycle bin and leave the phone\'s SMS store until restored. You can restore them for 30 days.</string>
     <string name="conversation_clear_permanently">All messages in this conversation will be permanently deleted from the phone.</string>
     <string name="selection_delete_messages_title">Delete messages?</string>
     <string name="selection_delete_messages_message">%1$d message(s) will be permanently deleted, including from the system SMS store. This can\'t be undone.</string>

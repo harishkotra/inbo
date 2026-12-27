@@ -711,6 +711,10 @@
     <string name="category_important">महत्वपूर्ण</string>
     <string name="category_promotional">प्रचार</string>
     <string name="category_personal">व्यक्तिगत</string>
+    <string name="category_transactions">लेन-देन</string>
+    <string name="category_updates">अपडेट</string>
+    <string name="category_promotions">प्रचार</string>
+    <string name="category_otps">OTP</string>
     <string name="category_unknown">अज्ञात</string>
     <string name="category_otp">OTP</string>
     <string name="category_spam">स्पैम</string>

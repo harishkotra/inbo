@@ -31,6 +31,8 @@ class DeleteConfirmationTextTest {
             R.string.selection_delete_messages_to_bin_message to "selection_delete_messages_to_bin_message",
             R.string.selection_delete_threads_message to "selection_delete_threads_message",
             R.string.selection_delete_threads_to_bin_message to "selection_delete_threads_to_bin_message",
+            R.string.conversation_clear_permanently to "conversation_clear_permanently",
+            R.string.conversation_clear_to_bin to "conversation_clear_to_bin",
         )
 
     private fun body(
