@@ -188,7 +188,7 @@ Bundled sender logos identify message senders. Their sources, MIT notices, and t
 | Hinglish | `b+hi+Latn` | 821 / 894 | 91% |
 | German | `de` | 821 / 894 | 91% |
 | Spanish | `es` | 821 / 894 | 91% |
-| Hindi | `hi` | 821 / 894 | 91% |
+| Hindi | `hi` | 825 / 894 | 92% |
 | Polish | `pl` | 821 / 894 | 91% |
 | Russian | `ru` | 821 / 894 | 91% |
 
