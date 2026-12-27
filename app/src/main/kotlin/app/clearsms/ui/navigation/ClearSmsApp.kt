@@ -474,7 +474,12 @@ private fun MainScaffold(
                 }
             }
             composable(Routes.DAILY_BRIEFING) {
-                DailyBriefingScreen(onBack = { navController.popBackStack() })
+                DailyBriefingScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenMessage = { threadId, messageId ->
+                        navController.navigate(Routes.conversation(threadId, messageId))
+                    },
+                )
             }
             composable(Routes.SAVED_MESSAGES) {
                 SavedMessagesScreen(

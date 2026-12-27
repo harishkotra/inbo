@@ -1,3 +1,5 @@
+// Modified for Inbo from Clear SMS. See LICENSE and NOTICE.
+
 package app.clearsms.data.repository
 
 import app.clearsms.data.db.AccountDao
@@ -218,6 +220,9 @@ private class FakeTransactionDao(
     private val transactions: List<TransactionEntity> = emptyList(),
 ) : TransactionDao {
     override fun observeAll(): Flow<List<TransactionEntity>> = flowOf(transactions)
+
+    override fun observeBetween(from: Long, until: Long): Flow<List<TransactionEntity>> =
+        flowOf(transactions.filter { it.timestamp >= from && it.timestamp < until })
 
     override fun observeLatest(limit: Int): Flow<List<TransactionEntity>> = flowOf(transactions.take(limit))
 

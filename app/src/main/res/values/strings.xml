@@ -54,6 +54,34 @@
     <string name="daily_briefing_title">Daily briefing</string>
     <string name="daily_briefing_unread">Unread conversations</string>
     <string name="daily_briefing_due">Reminders due today</string>
+    <string name="briefing_morning">Good morning!</string>
+    <string name="briefing_afternoon">Good afternoon!</string>
+    <string name="briefing_evening">Good evening!</string>
+    <string name="briefing_updated">Updated at %1$s</string>
+    <string name="briefing_spending">Yesterday’s spending</string>
+    <string name="briefing_spending_source">From transaction SMS</string>
+    <string name="briefing_below_average">%1$d%% below the prior six-day average</string>
+    <string name="briefing_above_average">%1$d%% above the prior six-day average</string>
+    <string name="briefing_no_transactions">No spending or income found in SMS for the last seven days.</string>
+    <string name="briefing_other_currencies">Showing %1$s. Transactions in other currencies are excluded.</string>
+    <string name="briefing_chart_amount">%1$s, %2$s spent</string>
+    <string name="briefing_attention">Needs your attention</string>
+    <string name="briefing_arrivals">Coming your way</string>
+    <string name="briefing_money">Money in, money out</string>
+    <string name="briefing_received">Received yesterday</string>
+    <string name="briefing_renewals">Upcoming renewals</string>
+    <string name="briefing_merchant_delivery">%1$s delivery</string>
+    <string name="briefing_no_date">No date in message</string>
+    <string name="briefing_due_today">Due today</string>
+    <string name="briefing_privacy">Prepared privately on your phone.</string>
+    <plurals name="briefing_unread_count">
+        <item quantity="one">%1$d unread conversation</item>
+        <item quantity="other">%1$d unread conversations</item>
+    </plurals>
+    <plurals name="briefing_due_days">
+        <item quantity="one">Due in %1$d day</item>
+        <item quantity="other">Due in %1$d days</item>
+    </plurals>
     <string name="inbox_empty_subtitle">Incoming SMS will appear here, automatically organized into categories.</string>
     <string name="inbox_empty_filtered">No messages in this category.</string>
     <string name="inbox_empty_unread">No unread messages.</string>

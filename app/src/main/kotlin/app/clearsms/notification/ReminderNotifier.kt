@@ -67,16 +67,17 @@ class ReminderNotifier
                     .setContentText(text)
                     .setCategory(NotificationCompat.CATEGORY_REMINDER)
                     .setContentIntent(contentIntent)
+                    .setOnlyAlertOnce(true)
                     .setAutoCancel(true)
                     .build()
             try {
-                NotificationManagerCompat.from(context).notify(REMINDER_NOTIFICATION_ID_BASE + (reminderId % 1000).toInt(), notification)
+                NotificationManagerCompat.from(context).notify(reminderId.toString(), REMINDER_NOTIFICATION_ID, notification)
             } catch (_: SecurityException) {
                 // POST_NOTIFICATIONS not granted; onboarding asks for it.
             }
         }
 
         private companion object {
-            const val REMINDER_NOTIFICATION_ID_BASE = 60_000
+            const val REMINDER_NOTIFICATION_ID = 60_000
         }
     }

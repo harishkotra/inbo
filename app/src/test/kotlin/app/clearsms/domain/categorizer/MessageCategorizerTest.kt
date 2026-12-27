@@ -1,3 +1,5 @@
+// Modified for Inbo from Clear SMS. See LICENSE and NOTICE.
+
 package app.clearsms.domain.categorizer
 
 import app.clearsms.data.rules.RuleAction
@@ -35,6 +37,50 @@ class MessageCategorizerTest {
         match = RuleMatch(bodyPattern = bodyPattern),
         action = RuleAction(category = category),
     )
+
+    @Test
+    fun `promotional DLT headers cover unknown brands and numeric headers`() {
+        val cases =
+            mapOf(
+                "CP-iCROCS-P" to "Mid-season sale. Shop footwear today.",
+                "AX-SOCIAX-P" to "Get 15% off your restaurant bill through Sunday.",
+                "VA-MMMRLY-P" to "New launch. Explore apartments in Hyderabad.",
+                "AA-650022-P" to "For Rs.499 plus taxes, unlock 5G data and streaming benefits. Upgrade now.",
+            )
+        cases.forEach { (sender, body) ->
+            val result = categorizer().categorize(sender, body, emptyList(), emptyList())
+            assertThat(result.category).isEqualTo(Category.PROMOTIONAL)
+        }
+    }
+
+    @Test
+    fun `promotional suffix beats broad built in rules but keeps user overrides`() {
+        val app = categorizer()
+        val builtin = listOf(rule("builtin-1", "important"))
+        val user = listOf(rule("user-1", "personal"))
+        assertThat(app.categorize("AA-650022-P", "hello offer", emptyList(), builtin).category).isEqualTo(Category.PROMOTIONAL)
+        assertThat(app.categorize("AA-650022-P", "hello offer", user, builtin).category).isEqualTo(Category.PERSONAL)
+        assertThat(app.categorize("AA-650022-S", "hello offer", emptyList(), builtin).category).isEqualTo(Category.IMPORTANT)
+        assertThat(app.categorize("OTHER-P", "hello offer", emptyList(), emptyList()).category).isEqualTo(Category.UNKNOWN)
+    }
+
+    @Test
+    fun `promotional headers still preserve OTPs and confirmed debits`() {
+        val app = categorizer()
+        val code = app.categorize("AA-SOMEBK-P", "Your OTP is 482910. Do not share it.", emptyList(), emptyList())
+        assertThat(code.category).isEqualTo(Category.OTP)
+        assertThat(code.extracted["otp_code"]).isEqualTo("482910")
+
+        val debit =
+            app.categorize(
+                "AA-SOMEBK-P",
+                "Rs.2,500.00 debited from A/c XX1234 on 12-07-26. Avl Bal Rs.10,000.00",
+                emptyList(),
+                emptyList(),
+            )
+        assertThat(debit.subCategory).isEqualTo(SubCategory.TRANSACTION)
+        assertThat(debit.category).isEqualTo(Category.IMPORTANT)
+    }
 
     @Test
     fun `user rule beats builtin rule`() {

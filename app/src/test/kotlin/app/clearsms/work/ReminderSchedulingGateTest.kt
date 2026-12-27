@@ -1,12 +1,15 @@
 package app.clearsms.work
 
 import android.app.AlarmManager
+import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
 import androidx.test.core.app.ApplicationProvider
 import app.clearsms.data.db.ReminderDao
 import app.clearsms.data.db.ReminderEntity
 import app.clearsms.domain.model.EnabledSections
 import app.clearsms.domain.model.ReminderType
+import app.clearsms.receiver.ReminderAlarmReceiver
 import app.clearsms.testing.FakeSettingsRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.Flow
@@ -38,6 +41,7 @@ class ReminderSchedulingGateTest {
             type = ReminderType.CREDIT_CARD,
             dueDate = System.currentTimeMillis() + TimeUnit.DAYS.toMillis(7),
             totalDue = 100.0,
+            accountLast4 = "1234",
             rawSmsId = 11L,
             createdAt = System.currentTimeMillis(),
         )
@@ -84,6 +88,45 @@ class ReminderSchedulingGateTest {
             alerts(true)
             scheduler.scheduleForMessage(11L)
             assertThat(scheduledAlarmCount()).isEqualTo(1)
+        }
+
+    @Test
+    fun `a follow-up replaces legacy duplicate alarms and keeps other bills scheduled`() =
+        runTest {
+            alerts(true)
+            val followUp = reminder.copy(id = 2L, rawSmsId = 12L, createdAt = reminder.createdAt + 1)
+            val otherBill = reminder.copy(id = 3L, rawSmsId = 13L, accountLast4 = "5678")
+            val alarmManager = checkNotNull(context.getSystemService(AlarmManager::class.java))
+            val legacyAlarm =
+                PendingIntent.getBroadcast(
+                    context,
+                    followUp.id.toInt(),
+                    Intent(context, ReminderAlarmReceiver::class.java).setAction(ReminderAlarmReceiver.ACTION_BILL_DUE),
+                    PendingIntent.FLAG_IMMUTABLE,
+                )
+            alarmManager.set(AlarmManager.RTC_WAKEUP, checkNotNull(reminder.dueDate), legacyAlarm)
+            scheduler.scheduleForMessage(reminder.rawSmsId)
+            assertThat(scheduledAlarmCount()).isEqualTo(2)
+
+            dao.upcoming.value = listOf(reminder, followUp, otherBill)
+            scheduler.scheduleForMessage(followUp.rawSmsId)
+            assertThat(scheduledAlarmCount()).isEqualTo(1)
+
+            scheduler.rescheduleAll()
+            assertThat(scheduledAlarmCount()).isEqualTo(2)
+        }
+
+    @Test
+    fun `new SMS for a dismissed bill does not rearm its reminder`() =
+        runTest {
+            alerts(true)
+            scheduler.scheduleForMessage(reminder.rawSmsId)
+            val dismissed = reminder.copy(dismissedAt = reminder.createdAt)
+            val followUp = reminder.copy(id = 2L, rawSmsId = 12L, createdAt = reminder.createdAt + 1)
+            dao.upcoming.value = listOf(dismissed, followUp)
+
+            scheduler.scheduleForMessage(followUp.rawSmsId)
+            assertThat(scheduledAlarmCount()).isEqualTo(0)
         }
 
     @Test

@@ -43,6 +43,15 @@ object ReminderDeduplication {
         return groups.values.map(::merge)
     }
 
+    internal fun groupContaining(
+        reminders: List<ReminderEntity>,
+        reminderId: Long,
+    ): List<ReminderEntity> {
+        val target = reminders.find { it.id == reminderId } ?: return emptyList()
+        val identity = identityOf(target)
+        return reminders.filter { identityOf(it) == identity }
+    }
+
     /**
      * Logical identity key of [reminder] - rows sharing a key describe the
      * same bill/delivery. Also used by the write path so dismiss / restore /
@@ -78,7 +87,7 @@ object ReminderDeduplication {
     ): LocalDate = Instant.ofEpochMilli(dueMs).atZone(zone).toLocalDate()
 
     /** Newest reminder wins; null amount/label fields fall back to the most recent non-null value. */
-    private fun merge(group: List<ReminderEntity>): ReminderEntity {
+    internal fun merge(group: List<ReminderEntity>): ReminderEntity {
         if (group.size == 1) return group.first()
         val newestFirst = group.sortedByDescending { it.createdAt }
         val newest = newestFirst.first()

@@ -1,3 +1,5 @@
+// Modified for Inbo from Clear SMS. See LICENSE and NOTICE.
+
 package app.clearsms.domain.categorizer
 
 import app.clearsms.data.rules.RuleDefinition
@@ -17,11 +19,10 @@ import java.time.LocalDate
  * Assigns a category to an incoming message using the priority chain:
  *
  * 1. user-defined rules,
- * 2. bundled (builtin) rules,
- * 3. sender ID directory,
- * 4. content-based regex fallback (OTP / transaction / reminder / scam),
- * 5. contact lookup (contacts → PERSONAL),
- * 6. UNKNOWN.
+ * 2. promotional DLT headers, with content checks for sensitive messages,
+ * 3. bundled rules,
+ * 4. sender ID directory,
+ * 5. content fallback, contacts, then UNKNOWN.
  */
 class MessageCategorizer(
     private val ruleEngine: RuleEngine,
@@ -75,7 +76,17 @@ class MessageCategorizer(
         anchor: LocalDate,
     ): CategorizationResult {
         ruleEngine.evaluate(userRules, sender, evalBody, anchor)?.let { return it }
-        ruleEngine.evaluate(builtinRules, sender, evalBody, anchor)?.let { return it }
+        val builtin = ruleEngine.evaluate(builtinRules, sender, evalBody, anchor)
+        // Check the original header before the directory normalizes away the suffix.
+        // A sender can use the same root for promotional and service messages.
+        if (PROMOTIONAL_DLT_HEADER.matches(sender.trim())) {
+            if (builtin?.subCategory == SubCategory.SCAM) return builtin
+            if (scamDetector.isScam(evalBody)) return CategorizationResult(Category.SPAM, SubCategory.SCAM)
+            if (builtin?.category == Category.OTP && builtin.extracted[EXTRACT_OTP_CODE] != null) return builtin
+            if (builtin?.category == Category.PROMOTIONAL) return builtin
+            return CategorizationResult(Category.PROMOTIONAL)
+        }
+        builtin?.let { return it }
 
         senderIdLookup.lookup(sender)?.let { info ->
             return CategorizationResult(
@@ -304,6 +315,8 @@ class MessageCategorizer(
         }
 
     companion object {
+        private val PROMOTIONAL_DLT_HEADER = Regex("[A-Z]{2}-[A-Z0-9]{6}-P", RegexOption.IGNORE_CASE)
+
         /** Key used for OTP codes in [CategorizationResult.extracted]. */
         const val EXTRACT_OTP_CODE = "otp_code"
 

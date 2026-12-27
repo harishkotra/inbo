@@ -199,4 +199,16 @@ class SectionNotificationGatingTest {
             reminderNotifier.notifyBillDue(reminderId = 9L, bankName = "Test Bank", accountLast4 = null, totalDue = 100.0)
             assertThat(postedCount()).isAtLeast(1)
         }
+
+    @Test
+    fun `repeated bill alarm replaces its notification and different bills stay separate`() =
+        runTest {
+            sections(alerts = true)
+            reminderNotifier.notifyBillDue(9L, "Test Bank", "1234", 100.0)
+            reminderNotifier.notifyBillDue(9L, "Test Bank", "1234", 95.0)
+            assertThat(postedCount()).isEqualTo(1)
+
+            reminderNotifier.notifyBillDue(1009L, "Test Bank", "5678", 200.0)
+            assertThat(postedCount()).isEqualTo(2)
+        }
 }
