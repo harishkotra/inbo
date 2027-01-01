@@ -173,11 +173,21 @@ For a local audit on your phone, enable USB or wireless debugging, connect with 
 
 ## Origin, license, and artwork
 
-Inbo derives from [Clear SMS at commit `dbfaf7256a5d5e03ab1af3035efb5521273a577a`](https://github.com/itsluminous/ClearSMS/commit/dbfaf7256a5d5e03ab1af3035efb5521273a577a). Original copyright belongs to the Clear SMS contributors. Inbo adds its own branding, Pip, inbox organization, OTP expiry, saved messages, Daily briefing, selection controls, and organizer settings.
+MITNC-1.1: MIT-style terms plus a No Capture clause.
 
-The source code uses the [Apache License 2.0](LICENSE). The original [NOTICE](NOTICE) and license ship in the APK under `assets/licenses/`. **Settings → About → Open source licenses** credits Clear SMS contributors. Modified upstream files carry change notices.
+Use, copy, modify, merge, publish, distribute and sell this freely, commercial use included.
 
-Bundled sender logos identify message senders. Their sources, MIT notices, and trademark attribution appear in the [logo provenance manifest](app/src/main/assets/logos/MANIFEST.md) and [NOTICE](NOTICE). Pip comes from the Inbo Pip asset kit. Artwork and trademark permissions are separate from the source code license.
+It is not OSI open source. A lab that trains on public knowledge and then restricts public
+research, or VIP-gates frontier models to a hand-picked few, is excluded from the license
+until that conduct has been cured publicly for 30 consecutive days.
+
+See [LICENSE](LICENSE) for the full text.
+
+Inbo derives from [Clear SMS at commit `dbfaf7256a5d5e03ab1af3035efb5521273a577a`](https://github.com/itsluminous/ClearSMS/commit/dbfaf7256a5d5e03ab1af3035efb5521273a577a). Inbo adds its own branding, Pip, inbox organization, OTP expiry, saved messages, Daily briefing, selection controls, and organizer settings.
+
+Modified upstream files carry change notices.
+
+Bundled sender logos identify message senders. Pip comes from the Inbo Pip asset kit.
 
 ## Translations
 
